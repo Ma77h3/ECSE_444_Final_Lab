@@ -84,6 +84,9 @@ typedef enum {
   STATE_GUESS_NOTE,
   STATE_RECIEVED
 } SystemState;
+
+//define inital state
+SystemState state = STATE_GEN_NEW_NOTE;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -139,6 +142,10 @@ int main(void)
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
   VL53L0X_Init();
+  sprintf(output, "Welcome to the music note guesser game. Listen to the sound and pick the notes that matches it:\r\n");
+  uint16_t len=strlen(output);
+  HAL_UART_Transmit(&huart1, (uint8_t*)output,len, 100);
+  HAL_StatusTypeDef statusUART = HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);
  // int32_t statusH = BSP_HSENSOR_Init();
   //int32_t statusM = BSP_MAGNETO_Init();
   //int32_t statusA = BSP_ACCELERO_Init();
@@ -165,39 +172,57 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  VL53L0X_RangingMeasurementData_t RangingData;
-	  VL53L0X_Error status;
-	  HAL_Delay(10);
-	  status = VL53L0X_PerformSingleRangingMeasurement(&dev, &RangingData);
-	      	    //osDelay(250);
-	  if (status == VL53L0X_ERROR_NONE){
-		  int distance = RangingData.RangeMilliMeter;
-		  //sprintf(buffer, "ToF Distance = %d mm\r\n", distance);
-		  if (distance < 100 && !timer_started) {
 
-			  //Play note
+	if (state == STATE_GEN_NEW_NOTE){
+		currentNoteIndex = rand() % NUM_NOTES;
 
-			  timer_started = 1;
-			  __HAL_TIM_SET_COUNTER(&htim3, 0);  // reset counter
-	      	   	            //osDelay(500);
-   	            HAL_TIM_Base_Start_IT(&htim3);     // start timer interrupt
+		//Move to guessing state
+		state = STATE_GUESS_NOTE;
+
+	}
+
+	else if (state == STATE_GUESS_NOTE){
+
+		VL53L0X_RangingMeasurementData_t RangingData;
+		VL53L0X_Error status;
+		HAL_Delay(10);
+		status = VL53L0X_PerformSingleRangingMeasurement(&dev, &RangingData);
+			      	    //osDelay(250);
+		if (status == VL53L0X_ERROR_NONE){
+			int distance = RangingData.RangeMilliMeter;
+			//sprintf(buffer, "ToF Distance = %d mm\r\n", distance);
+			if (distance < 100 && !timer_started) {
+
+				//Play note
+
+				timer_started = 1;
+				__HAL_TIM_SET_COUNTER(&htim3, 0);  // reset counter
+			      	   	            //osDelay(500);
+				HAL_TIM_Base_Start_IT(&htim3);     // start timer interrupt
 
 
-		  }
-		  else if (distance > 100 && timer_started) {
+			}
+			else if (distance > 100 && timer_started) {
 
 			  HAL_TIM_Base_Stop_IT(&htim3);
 			  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
 			  timer_started = 0;
 
-	      	   // }
-	      	   // }
+			      	   // }
+			      	   // }
 
-	      	    //else
-	      	        //sprintf(buffer, "ToF Error: %d\r\n", status);
-		  }
+			      	    //else
+			      	        //sprintf(buffer, "ToF Error: %d\r\n", status);
+			}
 
-	  }
+		}
+
+	}
+
+	else if (state == STATE_RECIEVED){
+
+	}
+
   }
   /* USER CODE END 3 */
 }
@@ -530,7 +555,13 @@ static void MX_GPIO_Init(void)
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
-    if (huart->Instance == USART1)
+
+	if (huart->Instance == USART1)
+    {
+		HAL_UART_Transmit(&huart1, &RxSingleChar, 1, 10); // echo
+		HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);  // re-enable
+	}
+	/*if (huart->Instance == USART1)
     {
         //Echo the character immediately
         HAL_UART_Transmit_IT(&huart1, &RxSingleChar, 1);
@@ -547,13 +578,14 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         {
             // Enter pressed: terminate string
             RxBuffer[RxIndex] = '\0';
+            state = STATE_RECIEVED;
             lineReceived = 1; // Set flag, main loop will handle printing
             RxIndex = 0;      // Reset index for next line
         }
 
         // Receive next byte
         HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);
-    }
+    }*/
 }
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){

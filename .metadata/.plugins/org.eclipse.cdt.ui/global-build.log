@@ -170,3 +170,211 @@ Finished building: default.size.stdout
  
 Finished building: ecse_444_final_1.list
  
+21:36:08 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:144:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c:177:36: warning: implicit declaration of function 'rand' [-Wimplicit-function-declaration]
+  177 |                 currentNoteIndex = rand() % NUM_NOTES;
+      |                                    ^~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:601:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  601 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:144:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ecse_444_final_1.elf
+ 
+arm-none-eabi-size  ecse_444_final_1.elf 
+arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
+   text	   data	    bss	    dec	    hex	filename
+  56020	    804	   3188	  60012	   ea6c	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+Finished building: ecse_444_final_1.list
+ 
+21:40:40 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:144:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c:177:36: warning: implicit declaration of function 'rand' [-Wimplicit-function-declaration]
+  177 |                 currentNoteIndex = rand() % NUM_NOTES;
+      |                                    ^~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:602:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  602 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:144:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ecse_444_final_1.elf
+ 
+arm-none-eabi-size  ecse_444_final_1.elf 
+arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
+   text	   data	    bss	    dec	    hex	filename
+  56032	    804	   3188	  60024	   ea78	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+Finished building: ecse_444_final_1.list
+ 
+21:48:31 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-size  ecse_444_final_1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  56032	    804	   3188	  60024	   ea78	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+22:00:14 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-size  ecse_444_final_1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  56032	    804	   3188	  60024	   ea78	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+22:13:36 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:144:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c:177:36: warning: implicit declaration of function 'rand' [-Wimplicit-function-declaration]
+  177 |                 currentNoteIndex = rand() % NUM_NOTES;
+      |                                    ^~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:602:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  602 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:144:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ecse_444_final_1.elf
+ 
+arm-none-eabi-size  ecse_444_final_1.elf 
+arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
+   text	   data	    bss	    dec	    hex	filename
+  56032	    804	   3188	  60024	   ea78	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+Finished building: ecse_444_final_1.list
+ 
+10:52:55 **** Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-size  ecse_444_final_1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  56032	    804	   3188	  60024	   ea78	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+10:56:34 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-size  ecse_444_final_1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  56032	    804	   3188	  60024	   ea78	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+10:58:13 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:144:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c:177:36: warning: implicit declaration of function 'rand' [-Wimplicit-function-declaration]
+  177 |                 currentNoteIndex = rand() % NUM_NOTES;
+      |                                    ^~~~
+../Core/Src/main.c:148:21: warning: unused variable 'statusUART' [-Wunused-variable]
+  148 |   HAL_StatusTypeDef statusUART = HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);
+      |                     ^~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:602:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  602 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:144:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ecse_444_final_1.elf
+ 
+arm-none-eabi-size  ecse_444_final_1.elf 
+arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
+   text	   data	    bss	    dec	    hex	filename
+  56036	    804	   3188	  60028	   ea7c	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+Finished building: ecse_444_final_1.list
+ 
+11:08:52 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/stm32l4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32l4xx_hal_msp.d" -MT"Core/Src/stm32l4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32l4xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32l4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32l4xx_it.d" -MT"Core/Src/stm32l4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32l4xx_it.o"
+arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ecse_444_final_1.elf
+ 
+arm-none-eabi-size  ecse_444_final_1.elf 
+arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
+   text	   data	    bss	    dec	    hex	filename
+  58328	    804	   3188	  62320	   f370	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+Finished building: ecse_444_final_1.list
+ 
+11:11:13 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-size  ecse_444_final_1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  58328	    804	   3188	  62320	   f370	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+11:13:49 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:144:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c:177:36: warning: implicit declaration of function 'rand' [-Wimplicit-function-declaration]
+  177 |                 currentNoteIndex = rand() % NUM_NOTES;
+      |                                    ^~~~
+../Core/Src/main.c:148:21: warning: unused variable 'statusUART' [-Wunused-variable]
+  148 |   HAL_StatusTypeDef statusUART = HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);
+      |                     ^~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:608:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  608 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:144:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  144 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ecse_444_final_1.elf
+ 
+arm-none-eabi-size  ecse_444_final_1.elf 
+arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
+   text	   data	    bss	    dec	    hex	filename
+  57096	    804	   3052	  60952	   ee18	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+Finished building: ecse_444_final_1.list
+ 
+11:18:52 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-size  ecse_444_final_1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  57096	    804	   3052	  60952	   ee18	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
