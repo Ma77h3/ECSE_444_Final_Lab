@@ -78,7 +78,37 @@ const int NUM_NOTES = sizeof(notes) / sizeof(notes[0]);
 int currentNoteIndex = 0;
 volatile uint8_t lineReceived = 0;
 
-//Matt's vara
+//Nat's Characters
+const char *figure1[] = {
+    "  (•_•)  ",
+    " <)  ) ╯  ",
+    "  /  \\   "
+};
+
+// Character 2
+const char *figure2[] = {
+    "  (•_•)  ",
+    " /(  (>  ",
+    "  /  \\   "
+};
+
+// Character 3
+const char *figure3[] = {
+    "  (•_•)   ",
+    " <|  |>   ",
+    "  /  \\   "
+};
+
+// Character 4
+const char *figure4[] = {
+    "  (-_-)  ",
+    " /|  |\\  ",
+    "  /  \\   "
+};
+
+
+
+//Matt's vars
 typedef enum {
   STATE_GEN_NEW_NOTE,
   STATE_GUESS_NOTE,
@@ -176,6 +206,9 @@ int main(void)
 	if (state == STATE_GEN_NEW_NOTE){
 		currentNoteIndex = rand() % NUM_NOTES;
 
+		snprintf(output, RX_BUFFER_SIZE, "New Note Generated, Hover over TOF Sensor to hear note: \r\n", (char*)RxBuffer);
+		HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
+
 		//Move to guessing state
 		state = STATE_GUESS_NOTE;
 
@@ -220,6 +253,65 @@ int main(void)
 	}
 
 	else if (state == STATE_RECIEVED){
+		// Print the full message safely
+		snprintf(output, RX_BUFFER_SIZE, "\r\nMessage received: %s\r\n", (char*)RxBuffer);
+		HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
+
+		// Find index (case-insensitive)
+		int idx = find_note_index((char*)RxBuffer);
+
+		if (idx == currentNoteIndex)
+		{
+
+
+			// choose a new random target
+			currentNoteIndex = rand() % NUM_NOTES;
+
+			for(int i=0;i<4;i++) {
+				ClearScreen();
+				printFigure(figure1, 3);
+				ClearScreen();
+				printFigure(figure2, 3);
+				// Correct
+				snprintf(output, RX_BUFFER_SIZE, "Correct guess! '%s' was the target.\r\n", (char*)RxBuffer);
+				HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
+			}
+
+			snprintf(output, RX_BUFFER_SIZE, "Try new note: \r\n", (char*)RxBuffer);
+			HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
+
+			state = STATE_GEN_NEW_NOTE;
+
+
+		}
+		else if (idx >= 0)
+		{
+			for(int i=0;i<4;i++) {
+				ClearScreen();
+				printFigure(figure3, 3);
+				ClearScreen();
+				printFigure(figure4, 3);
+				// Correct
+				//  note, but not the target
+				snprintf(output, RX_BUFFER_SIZE, "Incorrect note: '%s' is a note but not the target.\r\n", (char*)RxBuffer);
+				HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
+			}
+			snprintf(output, RX_BUFFER_SIZE, "Try again: \r\n", (char*)RxBuffer);
+			HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
+			state = STATE_GUESS_NOTE;
+
+
+
+
+		}
+		else
+		{
+			// Not a note
+			snprintf(output, RX_BUFFER_SIZE, "Not a note!\r\n");
+			HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
+			state = STATE_GUESS_NOTE;
+		}
+
 
 	}
 
@@ -560,6 +652,23 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     {
 		HAL_UART_Transmit(&huart1, &RxSingleChar, 1, 10); // echo
 		HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);  // re-enable
+
+		if (RxSingleChar != '\r' && RxSingleChar != '\n')
+		{
+			if (RxIndex < RX_BUFFER_SIZE - 1)
+			{
+				RxBuffer[RxIndex++] = RxSingleChar;
+			}
+		}
+
+		else
+		{
+			// Enter pressed: terminate string
+			RxBuffer[RxIndex] = '\0';
+			state = STATE_RECIEVED;
+			lineReceived = 1; // Set flag, main loop will handle printing
+			RxIndex = 0;      // Reset index for next line
+		}
 	}
 	/*if (huart->Instance == USART1)
     {
@@ -600,6 +709,43 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
             lastInterruptTime = currentTime;           // update debounce timer
         }
     }
+}
+
+
+int find_note_index(const char *s)
+{
+    if (!s) return -1;
+
+    // calculate length and create a lowercase temporary copy
+    char tmp[RX_BUFFER_SIZE];
+    size_t len = strlen(s);
+    if (len >= sizeof(tmp)) return -1; // too long, treat as not found
+
+    for (size_t i = 0; i <= len; ++i) // include null terminator
+        tmp[i] = (char) tolower((unsigned char)s[i]);
+
+    for (int i = 0; i < NUM_NOTES; ++i)
+    {
+        if (strcmp(tmp, notes[i]) == 0)
+            return i;
+    }
+    return -1;
+}
+
+void printFigure(const char *figure[], int lines) {
+    for (int i = 0; i < lines; i++) {
+        char buffer[64];
+        snprintf(buffer, sizeof(buffer), "%s\r\n", figure[i]);
+        HAL_UART_Transmit(&huart1, (uint8_t *)buffer, strlen(buffer), HAL_MAX_DELAY);
+    }
+    HAL_UART_Transmit(&huart1, (uint8_t *)"\r\n", 2, HAL_MAX_DELAY);
+}
+
+void ClearScreen(void) {
+	 HAL_Delay(1000);
+	 snprintf(output, RX_BUFFER_SIZE, "\x1B[2J\x1B[H");
+     HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
+
 }
 
 //void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
