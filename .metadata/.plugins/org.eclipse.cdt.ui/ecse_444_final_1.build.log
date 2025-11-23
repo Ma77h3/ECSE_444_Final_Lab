@@ -1,10 +1,29 @@
-20:50:21 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+21:20:44 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
 make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:141:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  141 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:576:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  576 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:141:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  141 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ecse_444_final_1.elf
+ 
 arm-none-eabi-size  ecse_444_final_1.elf 
+arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
    text	   data	    bss	    dec	    hex	filename
-  49232	    804	   2916	  52952	   ced8	ecse_444_final_1.elf
+  49260	    804	   2916	  52980	   cef4	ecse_444_final_1.elf
 Finished building: default.size.stdout
  
+Finished building: ecse_444_final_1.list
+ 
 
-20:50:22 Build Finished. 0 errors, 0 warnings. (took 1s.131ms)
+21:20:46 Build Finished. 0 errors, 2 warnings. (took 1s.891ms)
 

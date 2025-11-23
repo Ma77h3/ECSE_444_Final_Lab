@@ -73,3 +73,100 @@ arm-none-eabi-size  ecse_444_final_1.elf
   49232	    804	   2916	  52952	   ced8	ecse_444_final_1.elf
 Finished building: default.size.stdout
  
+21:19:21 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:126:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  126 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+../Core/Src/main.c:521:40: error: 'RxSingleChar' undeclared (first use in this function)
+  521 |         HAL_UART_Transmit_IT(&huart1, &RxSingleChar, 1);
+      |                                        ^~~~~~~~~~~~
+../Core/Src/main.c:521:40: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:526:17: error: 'RxIndex' undeclared (first use in this function); did you mean 'rindex'?
+  526 |             if (RxIndex < RX_BUFFER_SIZE - 1)
+      |                 ^~~~~~~
+      |                 rindex
+../Core/Src/main.c:526:27: error: 'RX_BUFFER_SIZE' undeclared (first use in this function); did you mean 'IS_DMA_BUFFER_SIZE'?
+  526 |             if (RxIndex < RX_BUFFER_SIZE - 1)
+      |                           ^~~~~~~~~~~~~~
+      |                           IS_DMA_BUFFER_SIZE
+../Core/Src/main.c:528:17: error: 'RxBuffer' undeclared (first use in this function); did you mean 'buffer'?
+  528 |                 RxBuffer[RxIndex++] = RxSingleChar;
+      |                 ^~~~~~~~
+      |                 buffer
+../Core/Src/main.c:535:13: error: 'lineReceived' undeclared (first use in this function)
+  535 |             lineReceived = 1; // Set flag, main loop will handle printing
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:561:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  561 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:126:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  126 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:61: Core/Src/main.o] Error 1
+"make -j8 all" terminated with exit code 2. Build might be incomplete.
+21:19:48 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:128:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  128 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+../Core/Src/main.c:523:40: error: 'RxSingleChar' undeclared (first use in this function)
+  523 |         HAL_UART_Transmit_IT(&huart1, &RxSingleChar, 1);
+      |                                        ^~~~~~~~~~~~
+../Core/Src/main.c:523:40: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:528:17: error: 'RxIndex' undeclared (first use in this function); did you mean 'rindex'?
+  528 |             if (RxIndex < RX_BUFFER_SIZE - 1)
+      |                 ^~~~~~~
+      |                 rindex
+../Core/Src/main.c:528:27: error: 'RX_BUFFER_SIZE' undeclared (first use in this function); did you mean 'IS_DMA_BUFFER_SIZE'?
+  528 |             if (RxIndex < RX_BUFFER_SIZE - 1)
+      |                           ^~~~~~~~~~~~~~
+      |                           IS_DMA_BUFFER_SIZE
+../Core/Src/main.c:530:17: error: 'RxBuffer' undeclared (first use in this function); did you mean 'buffer'?
+  530 |                 RxBuffer[RxIndex++] = RxSingleChar;
+      |                 ^~~~~~~~
+      |                 buffer
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:563:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  563 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:128:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  128 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:61: Core/Src/main.o] Error 1
+"make -j8 all" terminated with exit code 2. Build might be incomplete.
+21:20:44 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:141:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
+  141 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+      |   VL53L0X_API
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:576:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
+  576 | void VL53L0X_Init(void)
+      |      ^~~~~~~~~~~~
+../Core/Src/main.c:141:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
+  141 |   VL53L0X_Init();
+      |   ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ecse_444_final_1.elf
+ 
+arm-none-eabi-size  ecse_444_final_1.elf 
+arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
+   text	   data	    bss	    dec	    hex	filename
+  49260	    804	   2916	  52980	   cef4	ecse_444_final_1.elf
+Finished building: default.size.stdout
+ 
+Finished building: ecse_444_final_1.list
+ 

@@ -63,6 +63,27 @@ int count = 0;
 int16_t mDataXYZ[3] = {0,0,0};
 int16_t aDataXYZ[3] = {0,0,0};
 char buffer[200];
+
+//Nat's vars
+#define RX_BUFFER_SIZE 128
+uint8_t RxSingleChar;      // Buffer for one incoming byte
+uint8_t RxBuffer[RX_BUFFER_SIZE];
+volatile uint16_t RxIndex = 0;   // Index to track the current position in RxBuffer
+
+char output [RX_BUFFER_SIZE];
+
+const char *notes[] = {"do", "re", "mi", "fa", "sol", "la", "si"};
+const int NUM_NOTES = sizeof(notes) / sizeof(notes[0]);
+
+int currentNoteIndex = 0;
+volatile uint8_t lineReceived = 0;
+
+//Matt's vara
+typedef enum {
+  STATE_GEN_NEW_NOTE,
+  STATE_GUESS_NOTE,
+  STATE_RECIEVED
+} SystemState;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -153,6 +174,9 @@ int main(void)
 		  int distance = RangingData.RangeMilliMeter;
 		  //sprintf(buffer, "ToF Distance = %d mm\r\n", distance);
 		  if (distance < 100 && !timer_started) {
+
+			  //Play note
+
 			  timer_started = 1;
 			  __HAL_TIM_SET_COUNTER(&htim3, 0);  // reset counter
 	      	   	            //osDelay(500);
@@ -161,6 +185,7 @@ int main(void)
 
 		  }
 		  else if (distance > 100 && timer_started) {
+
 			  HAL_TIM_Base_Stop_IT(&htim3);
 			  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
 			  timer_started = 0;
@@ -501,6 +526,35 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance == USART1)
+    {
+        //Echo the character immediately
+        HAL_UART_Transmit_IT(&huart1, &RxSingleChar, 1);
+
+        // 2️⃣ Store character in buffer if not Enter
+        if (RxSingleChar != '\r' && RxSingleChar != '\n')
+        {
+            if (RxIndex < RX_BUFFER_SIZE - 1)
+            {
+                RxBuffer[RxIndex++] = RxSingleChar;
+            }
+        }
+        else
+        {
+            // Enter pressed: terminate string
+            RxBuffer[RxIndex] = '\0';
+            lineReceived = 1; // Set flag, main loop will handle printing
+            RxIndex = 0;      // Reset index for next line
+        }
+
+        // Receive next byte
+        HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);
+    }
+}
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
     static uint32_t lastInterruptTime = 0;   // keeps track of last press time
