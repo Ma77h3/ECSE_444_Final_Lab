@@ -263,10 +263,6 @@ int main(void)
 		if (idx == currentNoteIndex)
 		{
 
-
-			// choose a new random target
-			currentNoteIndex = rand() % NUM_NOTES;
-
 			for(int i=0;i<4;i++) {
 				ClearScreen();
 				printFigure(figure1, 3);
@@ -276,9 +272,6 @@ int main(void)
 				snprintf(output, RX_BUFFER_SIZE, "Correct guess! '%s' was the target.\r\n", (char*)RxBuffer);
 				HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
 			}
-
-			snprintf(output, RX_BUFFER_SIZE, "Try new note: \r\n", (char*)RxBuffer);
-			HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
 
 			state = STATE_GEN_NEW_NOTE;
 
