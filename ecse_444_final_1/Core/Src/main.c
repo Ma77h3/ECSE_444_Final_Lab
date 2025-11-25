@@ -21,8 +21,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#define ARM_MATH_CM4
+#include "arm_math.h"
 #include "vl53l0x_tof.h"
 #include "vl53l0x_api.h"
+ #include <stdbool.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -41,12 +44,15 @@
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
+DAC_HandleTypeDef hdac1;
+
 I2C_HandleTypeDef hi2c2;
 
 OSPI_HandleTypeDef hospi1;
 
 TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim3;
+TIM_HandleTypeDef htim4;
 
 UART_HandleTypeDef huart1;
 
@@ -72,7 +78,7 @@ volatile uint16_t RxIndex = 0;   // Index to track the current position in RxBuf
 
 char output [RX_BUFFER_SIZE];
 
-const char *notes[] = {"do", "re", "mi", "fa", "sol", "la", "si"};
+const char *notes[] = {"C", "D", "E", "F", "G", "A", "B"};
 const int NUM_NOTES = sizeof(notes) / sizeof(notes[0]);
 
 int currentNoteIndex = 0;
@@ -117,6 +123,44 @@ typedef enum {
 
 //define inital state
 SystemState state = STATE_GEN_NEW_NOTE;
+
+
+
+
+
+//Jeremy's variables
+
+#define N_SAMPLES 1024
+#define SAMPLE_RATE 48000.0f
+#define NUM_FREQS 25
+
+float sin_wave_table[N_SAMPLES];     // output
+int period_index = 0;
+
+// Complex buffer for RFFT
+float fft_buffer[2 * N_SAMPLES];         // CMSIS expects real input buffer
+
+// Current sample index for iterating through the sine wave table
+float sample_idx = 0.0f;
+float sin_counter = 0.0f;
+
+// Output DAC amplitude scaling (12-bit)
+#define DAC_SCALE 1024.0f
+
+int32_t delay = 10000;
+GPIO_PinState lastState = GPIO_PIN_SET;
+
+
+
+float freq_table[] = {
+    523.25f,   // C5
+    587.33f,   // D5
+    659.25f,   // E5
+    698.46f,   // F5
+    783.99f,   // G5
+    880.00f,   // A5
+    987.77f,   // B5
+};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -127,6 +171,8 @@ static void MX_I2C2_Init(void);
 static void MX_OCTOSPI1_Init(void);
 static void MX_USART1_UART_Init(void);
 static void MX_TIM3_Init(void);
+static void MX_TIM4_Init(void);
+static void MX_DAC1_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -170,6 +216,8 @@ int main(void)
   MX_OCTOSPI1_Init();
   MX_USART1_UART_Init();
   MX_TIM3_Init();
+  MX_TIM4_Init();
+  MX_DAC1_Init();
   /* USER CODE BEGIN 2 */
   VL53L0X_Init();
   sprintf(output, "Welcome to the music note guesser game. Listen to the sound and pick the notes that matches it:\r\n");
@@ -209,6 +257,9 @@ int main(void)
 		snprintf(output, RX_BUFFER_SIZE, "New Note Generated, Hover over TOF Sensor to hear note: \r\n", (char*)RxBuffer);
 		HAL_UART_Transmit(&huart1, (uint8_t*)output, strlen(output), HAL_MAX_DELAY);
 
+		//generate new note
+		generate_sinwave_ifft();
+
 		//Move to guessing state
 		state = STATE_GUESS_NOTE;
 
@@ -232,12 +283,15 @@ int main(void)
 				__HAL_TIM_SET_COUNTER(&htim3, 0);  // reset counter
 			      	   	            //osDelay(500);
 				HAL_TIM_Base_Start_IT(&htim3);     // start timer interrupt
+				HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
+				HAL_TIM_Base_Start_IT(&htim4);     // start timer interrupt
 
 
 			}
 			else if (distance > 100 && timer_started) {
 
 			  HAL_TIM_Base_Stop_IT(&htim3);
+			  HAL_TIM_Base_Stop_IT(&htim4);
 			  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
 			  timer_started = 0;
 
@@ -360,6 +414,50 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
+}
+
+/**
+  * @brief DAC1 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_DAC1_Init(void)
+{
+
+  /* USER CODE BEGIN DAC1_Init 0 */
+
+  /* USER CODE END DAC1_Init 0 */
+
+  DAC_ChannelConfTypeDef sConfig = {0};
+
+  /* USER CODE BEGIN DAC1_Init 1 */
+
+  /* USER CODE END DAC1_Init 1 */
+
+  /** DAC Initialization
+  */
+  hdac1.Instance = DAC1;
+  if (HAL_DAC_Init(&hdac1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** DAC channel OUT1 config
+  */
+  sConfig.DAC_SampleAndHold = DAC_SAMPLEANDHOLD_DISABLE;
+  sConfig.DAC_Trigger = DAC_TRIGGER_NONE;
+  sConfig.DAC_HighFrequency = DAC_HIGH_FREQUENCY_INTERFACE_MODE_ABOVE_80MHZ;
+  sConfig.DAC_OutputBuffer = DAC_OUTPUTBUFFER_ENABLE;
+  sConfig.DAC_ConnectOnChipPeripheral = DAC_CHIPCONNECT_DISABLE;
+  sConfig.DAC_UserTrimming = DAC_TRIMMING_FACTORY;
+  if (HAL_DAC_ConfigChannel(&hdac1, &sConfig, DAC_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN DAC1_Init 2 */
+
+  /* USER CODE END DAC1_Init 2 */
+
 }
 
 /**
@@ -550,6 +648,51 @@ static void MX_TIM3_Init(void)
 }
 
 /**
+  * @brief TIM4 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM4_Init(void)
+{
+
+  /* USER CODE BEGIN TIM4_Init 0 */
+
+  /* USER CODE END TIM4_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM4_Init 1 */
+
+  /* USER CODE END TIM4_Init 1 */
+  htim4.Instance = TIM4;
+  htim4.Init.Prescaler = 2500;
+  htim4.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim4.Init.Period = 0;
+  htim4.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim4.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim4, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_UPDATE;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim4, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM4_Init 2 */
+
+  /* USER CODE END TIM4_Init 2 */
+
+}
+
+/**
   * @brief USART1 Initialization Function
   * @param None
   * @retval None
@@ -610,6 +753,7 @@ static void MX_GPIO_Init(void)
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOE_CLK_ENABLE();
 
@@ -663,31 +807,19 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 			RxIndex = 0;      // Reset index for next line
 		}
 	}
-	/*if (huart->Instance == USART1)
-    {
-        //Echo the character immediately
-        HAL_UART_Transmit_IT(&huart1, &RxSingleChar, 1);
+}
 
-        // 2️⃣ Store character in buffer if not Enter
-        if (RxSingleChar != '\r' && RxSingleChar != '\n')
-        {
-            if (RxIndex < RX_BUFFER_SIZE - 1)
-            {
-                RxBuffer[RxIndex++] = RxSingleChar;
-            }
-        }
-        else
-        {
-            // Enter pressed: terminate string
-            RxBuffer[RxIndex] = '\0';
-            state = STATE_RECIEVED;
-            lineReceived = 1; // Set flag, main loop will handle printing
-            RxIndex = 0;      // Reset index for next line
-        }
+void signals()
+{
+    // Output current sample from precomputed sine wave table
+    sin_counter = (uint32_t)((sin_wave_table[(int)sample_idx] + 1.0f) * DAC_SCALE);
 
-        // Receive next byte
-        HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);
-    }*/
+    // Increment index, wrap around at table size
+    sample_idx += 1.0f;
+    if (sample_idx >= N_SAMPLES)
+        sample_idx = 0.0f;
+
+    HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_1, DAC_ALIGN_12B_R, sin_counter);
 }
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
@@ -703,6 +835,43 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
         }
     }
 }
+
+void generate_sinwave_ifft(void) {
+    float freq = freq_table[currentNoteIndex];
+
+    // Clear buffer
+    memset(fft_buffer, 0, sizeof(fft_buffer));
+
+    // Find corresponding bin
+    int bin = (int)(freq * N_SAMPLES / SAMPLE_RATE);
+
+    if (bin < N_SAMPLES / 2 && bin > 0) {
+        // For real FFT, the format is special:
+        // fft_buffer[0] = DC component (real)
+        // fft_buffer[1] = Nyquist component (real)
+        // fft_buffer[2*k] = real part of bin k
+        // fft_buffer[2*k+1] = imaginary part of bin k
+
+        // Set the complex coefficient for this frequency
+        // For a sine wave, we need imaginary components
+        fft_buffer[2 * bin] = 0.0f;         // Real part = 0
+        fft_buffer[2 * bin + 1] = -N_SAMPLES/2.0f; // Imaginary part (negative for sine)
+    }
+
+    static arm_rfft_fast_instance_f32 S;
+    static bool initialized = false;
+    if (!initialized) {
+        arm_rfft_fast_init_f32(&S, N_SAMPLES);
+        initialized = true;
+    }
+
+    arm_rfft_fast_f32(&S, fft_buffer, sin_wave_table, 1);
+
+    // No additional scaling needed for real FFT
+    sample_idx = 0.0f;
+}
+
+
 
 
 int find_note_index(const char *s)
@@ -840,10 +1009,18 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
   {
 	  //This timer is the timer to be used for the rest of the pproject.
 	  // Timer interrupt code here
-	  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
+	  signals();
 	  //HAL_TIM_Base_Stop_IT(&htim3); // Stop timer interrupts
 	  timer_started = 0; // Reset flag for next time
   }
+  else if (htim->Instance == TIM4)
+    {
+  	  //This timer is the timer to be used for the rest of the pproject.
+  	  // Timer interrupt code here
+
+ 	  //HAL_TIM_Base_Stop_IT(&htim3); // Stop timer interrupts
+
+    }
   /* USER CODE END Callback 1 */
 }
 

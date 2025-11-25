@@ -1,89 +1,10 @@
-12:08:04 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
+19:04:01 **** Incremental Build of configuration Debug for project ecse_444_final_1 ****
 make -j8 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L4S5xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
-../Core/Src/main.c: In function 'main':
-../Core/Src/main.c:174:3: warning: implicit declaration of function 'VL53L0X_Init'; did you mean 'VL53L0X_API'? [-Wimplicit-function-declaration]
-  174 |   VL53L0X_Init();
-      |   ^~~~~~~~~~~~
-      |   VL53L0X_API
-../Core/Src/main.c:207:36: warning: implicit declaration of function 'rand' [-Wimplicit-function-declaration]
-  207 |                 currentNoteIndex = rand() % NUM_NOTES;
-      |                                    ^~~~
-../Core/Src/main.c:209:50: warning: too many arguments for format [-Wformat-extra-args]
-  209 |                 snprintf(output, RX_BUFFER_SIZE, "New Note Generated, Hover over TOF Sensor to hear note: \r\n", (char*)RxBuffer);
-      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Core/Src/main.c:261:27: warning: implicit declaration of function 'find_note_index' [-Wimplicit-function-declaration]
-  261 |                 int idx = find_note_index((char*)RxBuffer);
-      |                           ^~~~~~~~~~~~~~~
-../Core/Src/main.c:267:33: warning: implicit declaration of function 'ClearScreen' [-Wimplicit-function-declaration]
-  267 |                                 ClearScreen();
-      |                                 ^~~~~~~~~~~
-../Core/Src/main.c:268:33: warning: implicit declaration of function 'printFigure' [-Wimplicit-function-declaration]
-  268 |                                 printFigure(figure1, 3);
-      |                                 ^~~~~~~~~~~
-../Core/Src/main.c:292:58: warning: too many arguments for format [-Wformat-extra-args]
-  292 |                         snprintf(output, RX_BUFFER_SIZE, "Try again: \r\n", (char*)RxBuffer);
-      |                                                          ^~~~~~~~~~~~~~~~~
-../Core/Src/main.c:178:21: warning: unused variable 'statusUART' [-Wunused-variable]
-  178 |   HAL_StatusTypeDef statusUART = HAL_UART_Receive_IT(&huart1, &RxSingleChar, 1);
-      |                     ^~~~~~~~~~
-../Core/Src/main.c: In function 'find_note_index':
-../Core/Src/main.c:718:25: warning: implicit declaration of function 'tolower' [-Wimplicit-function-declaration]
-  718 |         tmp[i] = (char) tolower((unsigned char)s[i]);
-      |                         ^~~~~~~
-../Core/Src/main.c:26:1: note: include '<ctype.h>' or provide a declaration of 'tolower'
-   25 | #include "vl53l0x_api.h"
-  +++ |+#include <ctype.h>
-   26 | /* USER CODE END Includes */
-../Core/Src/main.c: At top level:
-../Core/Src/main.c:728:6: warning: conflicting types for 'printFigure'; have 'void(const char **, int)'
-  728 | void printFigure(const char *figure[], int lines) {
-      |      ^~~~~~~~~~~
-../Core/Src/main.c:268:33: note: previous implicit declaration of 'printFigure' with type 'void(const char **, int)'
-  268 |                                 printFigure(figure1, 3);
-      |                                 ^~~~~~~~~~~
-../Core/Src/main.c:737:6: warning: conflicting types for 'ClearScreen'; have 'void(void)'
-  737 | void ClearScreen(void) {
-      |      ^~~~~~~~~~~
-../Core/Src/main.c:267:33: note: previous implicit declaration of 'ClearScreen' with type 'void(void)'
-  267 |                                 ClearScreen();
-      |                                 ^~~~~~~~~~~
-../Core/Src/main.c:747:6: warning: conflicting types for 'VL53L0X_Init'; have 'void(void)'
-  747 | void VL53L0X_Init(void)
-      |      ^~~~~~~~~~~~
-../Core/Src/main.c:174:3: note: previous implicit declaration of 'VL53L0X_Init' with type 'void(void)'
-  174 |   VL53L0X_Init();
-      |   ^~~~~~~~~~~~
-../Core/Src/main.c: In function 'main':
-../Core/Src/main.c:257:73: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 108 [-Wformat-truncation=]
-  257 |                 snprintf(output, RX_BUFFER_SIZE, "\r\nMessage received: %s\r\n", (char*)RxBuffer);
-      |                                                                         ^~              ~~~~~~~~
-../Core/Src/main.c:257:17: note: 'snprintf' output between 23 and 150 bytes into a destination of size 128
-  257 |                 snprintf(output, RX_BUFFER_SIZE, "\r\nMessage received: %s\r\n", (char*)RxBuffer);
-      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Core/Src/main.c:289:84: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 111 [-Wformat-truncation=]
-  289 |                                 snprintf(output, RX_BUFFER_SIZE, "Incorrect note: '%s' is a note but not the target.\r\n", (char*)RxBuffer);
-      |                                                                                    ^~                                             ~~~~~~~~
-../Core/Src/main.c:289:33: note: 'snprintf' output between 51 and 178 bytes into a destination of size 128
-  289 |                                 snprintf(output, RX_BUFFER_SIZE, "Incorrect note: '%s' is a note but not the target.\r\n", (char*)RxBuffer);
-      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Core/Src/main.c:272:83: warning: '%s' directive output may be truncated writing up to 127 bytes into a region of size 112 [-Wformat-truncation=]
-  272 |                                 snprintf(output, RX_BUFFER_SIZE, "Correct guess! '%s' was the target.\r\n", (char*)RxBuffer);
-      |                                                                                   ^~                               ~~~~~~~~
-../Core/Src/main.c:272:33: note: 'snprintf' output between 36 and 163 bytes into a destination of size 128
-  272 |                                 snprintf(output, RX_BUFFER_SIZE, "Correct guess! '%s' was the target.\r\n", (char*)RxBuffer);
-      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-arm-none-eabi-gcc -o "ecse_444_final_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\matthewd\STM32CubeIDE\new_workspace\ECSE_444_Final_Lab\ecse_444_final_1\STM32L4S5VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ecse_444_final_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: ecse_444_final_1.elf
- 
 arm-none-eabi-size  ecse_444_final_1.elf 
-arm-none-eabi-objdump -h -S ecse_444_final_1.elf  > "ecse_444_final_1.list"
    text	   data	    bss	    dec	    hex	filename
-  58712	    880	   3184	  62776	   f538	ecse_444_final_1.elf
+ 142696	    908	  15604	 159208	  26de8	ecse_444_final_1.elf
 Finished building: default.size.stdout
  
-Finished building: ecse_444_final_1.list
- 
 
-12:08:06 Build Finished. 0 errors, 15 warnings. (took 1s.841ms)
+19:04:02 Build Finished. 0 errors, 0 warnings. (took 702ms)
 
